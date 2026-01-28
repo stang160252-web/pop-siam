@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นิทานสำหรับเด็ก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #f0f9ff; }
+        .video-card:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-blue-600 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">🐧 นิทานสำหรับเด็ก</h1>
+            <button onclick="document.getElementById('upload-modal').classList.toggle('hidden')" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 px-4 py-2 rounded-full font-semibold">
+                + เพิ่มวิดีโอใหม่
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">วิดีโอตอนล่าสุด</h2>
+            <div class="bg-black rounded-2xl overflow-hidden shadow-2xl aspect-video max-w-4xl mx-auto">
+                <video id="mainPlayer" controls class="w-full h-full">
+                    <source src="nongtop.mp4" type="video/mp4">
+                    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                </video>
+            </div>
+            <div class="mt-4 text-center">
+                <h3 id="nowPlayingTitle" class="text-xl font-semibold text-gray-700">กำลังเล่น: หมาvsแมว</h3>
+            </div>
+        </section>
+
+        <hr class="border-blue-200 mb-12">
+
+        <section>
+            <h2 class="text-2xl font-bold text-blue-800 mb-6">วิดีโอทั้งหมดในซีรีส์</h2>
+            <div id="videoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="video-card bg-white rounded-xl shadow-md overflow-hidden cursor-pointer" onclick="playVideo('your-video-file.mp4', 'หมาvsแมว')">
+                    <img src="ahh.webp" alt="ตอนที่ 1: หมาvsแมว" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold">ตอนที่ 1: หมาvsแมว</h4>
+                        <p class="text-sm text-gray-500">ความยาว: 5 วินาที</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="upload-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <h2 class="text-2xl font-bold mb-4 text-blue-600">เพิ่มวิดีโอใหม่</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ชื่อตอน</label>
+                    <input type="text" id="videoTitle" class="w-full border p-2 rounded-lg mt-1" placeholder="เช่น ตอนที่ 2: เพื่อนใหม่จากแดนไกล">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">เลือกไฟล์วิดีโอ (หรือ URL)</label>
+                    <input type="text" id="videoUrl" class="w-full border p-2 rounded-lg mt-1" placeholder="ใส่ชื่อไฟล์ เช่น video2.mp4">
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="addNewVideo()" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600">บันทึก</button>
+                    <button onclick="document.getElementById('upload-modal').classList.add('hidden')" class="flex-1 bg-gray-300 py-2 rounded-lg">ยกเลิก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playVideo(url, title) {
+            const player = document.getElementById('mainPlayer');
+            const titleDisplay = document.getElementById('nowPlayingTitle');
+            player.src = url;
+            titleDisplay.innerText = "กำลังเล่น: " + title;
+            player.play();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addNewVideo() {
+            const title = document.getElementById('videoTitle').value;
+            const url = document.getElementById('videoUrl').value;
+
+            if (title && url) {
+                const grid = document.getElementById('videoGrid');
+                const newCard = document.createElement('div');
+                newCard.className = "video-card bg-white rounded-xl shadow-md overflow-hidden cursor-pointer";
+                newCard.onclick = () => playVideo(url, title);
+                newCard.innerHTML = `
+                    <div class="bg-blue-300 h-40 flex items-center justify-center text-white">
+                        <span>New Video</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold">${title}</h4>
+                        <p class="text-sm text-gray-500">เพิ่งเพิ่มเข้ามา</p>
+                    </div>
+                `;
+                grid.appendChild(newCard);
+                
+                document.getElementById('upload-modal').classList.add('hidden');
+                document.getElementById('videoTitle').value = "";
+                document.getElementById('videoUrl').value = "";
+            } else {
+                alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+            }
+        }
+    </script>
+</body>
+</html>
